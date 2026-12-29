@@ -1,0 +1,39 @@
+# Copy outside your corpus; edit paths and model settings before running.
+version: 1
+dataset:
+  adapter: hippocamp
+  # Relative paths here resolve from this YAML file's directory.
+  root: /path/to/HippoCamp
+  profiles:
+    - name: Bei
+      # Profile-relative file_path values in GT must resolve beneath this root.
+      corpus_root: Fullset/Bei
+      sources: ["."]
+      ground_truth: benchmark/ground_truth/Bei.json
+output_dir: /path/to/existing-parent/new-eval-run
+answering:
+  base_url: http://127.0.0.1:8000/v1
+  model: your-answering-model
+  api_key_env: "" # e.g. FILEMEM_EVAL_API_KEY; never put the key itself here
+judge:
+  enabled: true
+  base_url: http://127.0.0.1:8001/v1
+  model: your-judge-model
+  api_key_env: ""
+  timeout_seconds: 120
+  rubric: filemem_semantic_v1
+disclosure:
+  # Explicitly change to true after reviewing endpoint and data disclosure.
+  answering: false
+  judge: false
+filemem:
+  harness.strategy: tool_calling
+  harness.max_steps: 100
+  harness.max_tool_calls: 100
+  harness.max_seconds: 3600
+  models.answering.stream: true
+  identity.owner: Bei
+execution:
+  concurrency: 1
+  session_mode: independent
+  resume: false

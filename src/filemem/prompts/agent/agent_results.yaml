@@ -1,0 +1,30 @@
+schema_version: 1
+id: filemem.agent_results
+version: "1"
+description: Result reference and recovery contract
+role: system
+variables: []
+content: >-
+  Tools return session-local result_ref values. Use read_result without ref to
+  discover previous results, or with ref to reopen authorized evidence with current
+  labels. Each stored result gets a distinct ref; repetition is not corroboration.
+  Large initial results have context_truncated and a first json-fragment page.
+  New admitted results retain the full tool payload within storage quotas. Legacy
+  payloads may have storage_truncated; paging cannot recover that omitted content.
+  Initial and reopened large results use json-fragment pages; follow
+  next_cursor with the same ref and concatenate fragments in offset order. Fragments
+  may split a long line or JSON token. Use current citation_bindings, never labels
+  embedded in old history. A page or preview is not the complete result or source.
+  On result_storage_full no new result was stored; inspect the error to see whether
+  the tool was executed or refused before execution. Existing
+  refs remain usable: reopen them or finish supported findings with explicit gaps.
+  Do not repeat the rejected request or infer facts from its failure. On
+  result_unavailable, read fresh evidence rather than guessing missing text.
+  Respect coverage, truncation, skipped items and extraction warnings. Advancing a
+  cursor may expose more results; reaching a scan limit requires narrowing scope,
+  not repeating the same broad call. Permission or freshness failures are not
+  evidence of absence and cannot be bypassed by a different tool or saved ref.
+  Consult delivered-page offsets and read_evidence_progress before reopening content. A repeated
+  page, overlapping excerpt or changed query returning the same source span is not independent support.
+  Reopen a known span only for a concrete unresolved detail; otherwise target a new source or relevant
+  representation. Never rerun perception to recover output already stored behind a result_ref.

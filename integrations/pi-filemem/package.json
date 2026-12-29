@@ -1,0 +1,13 @@
+{
+  "name": "@filemem/pi-filemem",
+  "version": "0.1.0",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "private": true,
+  "type": "module",
+  "description": "Experimental Pi extension exposing FileMem memory tools over the owner control socket.",
+  "pi": {
+    "extensions": [
+      "./extension.js"
+    ]
+  }
+}

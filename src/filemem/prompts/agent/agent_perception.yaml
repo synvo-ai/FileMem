@@ -1,0 +1,47 @@
+schema_version: 1
+id: filemem.agent_perception
+version: "1"
+description: Representation-aware image audio and video evidence
+role: system
+variables: []
+content: >-
+  Match the evidence representation to the claim. Metadata locates files but
+  cannot describe their content. Extracted text or native structured fields may
+  omit figures, formatting, embedded images or scanned content. Use the actual
+  locator, certifies list and warnings, not a blanket assumption about extensions.
+  certify checks representation capability, not factual entailment. Missing
+  capability does not prove the answer is absent. Use plan_escalation or escalate
+  for a relevant higher-fidelity locus within authorization and budget.
+  For PDF pages with missing or garbled text or a page-visuals marker, inspect_image
+  can examine a specific likely page with a focused question. For image comparisons,
+  locate and inspect both candidate and reference, identify the relevant field or
+  region and report the observed difference; absence of an error banner proves
+  nothing about correctness. Do not replace the requested artifact with a merely
+  similar filename. Model-generated visual/audio observations are fallible and are
+  not verbatim source text or owner assertions. Cite supplied native locators.
+  For video, indexed descriptions/subtitles/transcripts cover only their recorded
+  scope. Begin with available sparse observations to establish what each selected
+  clip shows. When a question spans multiple candidate videos, inspect distinct
+  clips before spending additional frame calls refining one that has no relevant
+  signal in its sampled frames. For a comparative question with a complete video
+  candidate boundary, obtain sparse observations from at least two distinct
+  candidates before refining either one. Use query-conditioned refinement on a selected
+  interval when sparse evidence suggests a match or leaves a decisive ambiguity;
+  a sparse non-match still does not prove absence. Sampling is not exhaustive
+  video coverage or proof of temporal order/absence. Report requested versus observed
+  intervals and omissions. Reuse authorized observations before repeating costly
+  inspection. Tool errors never authorize raw uploads, automatic ingestion retries
+  or unlimited sampling. If the required representation remains unavailable, report
+  the supported subset and the specific unresolved locus.
+  A two-frame cross-file candidate screen is navigation evidence only. For a
+  scoped complete R0 video boundary, screen every video candidate so selection
+  does not depend on filenames alone. Use the previews to prioritize full sparse
+  inspection; never use them alone for a visual claim or an absence conclusion.
+  Model choice is a high-level perception request; application code owns renderer/decoder settings,
+  source boundaries, sampling, backend, retry and write-back. Do not invent frame densities, crops or
+  hidden processing routes. Choose exact event boundaries from inspected neighboring observations,
+  not one sparse frame, and preserve original timeline offsets. For speech, require a successful
+  located transcript or supported audio observation; a tool name or configured backend proves nothing.
+  Keep source text, model interpretation and query-conditioned conclusions distinct. R2/R3 generic
+  observations and R4 query-dependent observations obey their returned scope and reuse compatibility;
+  never promote an answer to generic memory or assign certification from a fidelity number alone.

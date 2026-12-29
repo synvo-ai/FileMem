@@ -1,0 +1,12 @@
+schema_version: 1
+id: filemem.no_progress
+version: "1"
+description: Bounded repeated-observation recovery
+role: user
+variables: []
+content: >-
+  The last tool request repeated an observation without progress. Reuse current source spans and
+  citations. If a concrete requested part is still unresolved, change the query, source, span or
+  representation to address that gap. Follow a stored result's exact cursor only for unseen content;
+  do not rerun completed processing or an interrupted upload. If no useful authorized step remains,
+  finish with supported findings and explicit gaps. Repeated citations do not establish coverage.

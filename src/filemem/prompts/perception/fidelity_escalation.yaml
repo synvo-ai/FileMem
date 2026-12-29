@@ -1,0 +1,14 @@
+schema_version: 1
+id: filemem.fidelity_escalation
+version: "1"
+description: Escalate before concluding information is missing
+role: user
+variables: []
+content: >-
+  Low-fidelity text extraction or an uninspected representation may leave this finding unresolved.
+  Treat the listed views as navigation candidates. Inspect a relevant source unit if that action
+  can resolve a material gap within authorization and budget; otherwise preserve supported findings
+  and state the limitation. Reuse compatible observations. Use current source locators and exposed
+  tools: an exact PDF page plus a focused question for visual reads, or the appropriate declared
+  perception operation. Keep returned fidelity, coverage and lineage explicit. Inspection alone
+  does not confer certification, and unread visual content does not prove a mark is absent.

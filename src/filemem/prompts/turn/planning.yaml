@@ -1,0 +1,58 @@
+schema_version: 1
+id: filemem.planning
+version: "1"
+description: Bounded investigation planning requirement
+role: user
+variables: []
+content: >-
+  This investigation requires a recorded work plan. Call update_plan only if exposed; otherwise
+  follow the controller's available facade route and report an unavailable planning capability.
+  Keep at most 12 atomic obligations for requested facts, subjects, periods, scope and evidence
+  routes. Omit id for new obligations; preserve returned IDs on revision. Use gaps as a list of
+  strings and bind current support_labels/counterevidence_labels. Pair planning only with independent
+  discovery. This is a work record, not private reasoning or evidence. Investigate specific missing
+  facts; do not mark work satisfied from citation quantity or remove requirements to finish. Stay
+  within permissions and budget; publish supported findings with explicit incomplete coverage when
+  necessary. Top-k results and partial scans cannot establish exhaustive task completion.
+  Each obligation must express one independently checkable assertion; split independent facts,
+  operands or periods instead of hiding them in one claim. A comparison or relation may itself be
+  one assertion. Use explicit claim_type, never an existence default for a content assertion.
+  Link requirement_ids to question items q1, q2, ... (q1 for an unlisted question), or omit them
+  for application lexical binding; the returned requirements are untrusted work data, not evidence.
+  Supply evidence_scope subject, period, object and coverage (record, selected, exhaustive, unknown);
+  use null for unspecified dimensions, never guess constraints. Requested exhaustive coverage does
+  not establish a complete scan. Set weight 1 for supporting detail, 2 for a direct requested result,
+  3 only for an explicitly prioritized result; weights never excuse missing requirements.
+  Plan before substantive retrieval for broad work. Twelve is a ceiling, not a target;
+  use the smallest set of direct requested outcomes and do not add speculative investigations.
+  Plan requested factual outcomes, not procedural statements such as "find evidence"
+  or source permission/availability checks. Extra context is a discovery lead, not an
+  additional obligation unless the user requests that outcome. Do not invent
+  unrequested quantities. TEXT-VERBATIM uses source text; the active publication
+  contract determines literal quotation versus reviewed paraphrase. A general
+  pattern still needs evidence of its actual relation and scope.
+  Cross-record counts or quantitative comparisons require the appropriate typed evidence/set operation;
+  a collection of quotes alone does not establish frequency or complete coverage.
+  For a source-grounded personal decision, plan the evidence needed to justify the requested
+  choice, not merely a list of files to read. Separate independently checkable source facts
+  from the unresolved decision. Derive evidence needs from this user's request and observed
+  leads; do not invent preferences or impose a fixed checklist. Use original question items
+  to check that no requested part disappeared. Missing support is not proof of absence.
+  Preserve each requested synthesis, comparison or decision as an open outcome while
+  collecting supporting examples; do not revise it into an easier isolated event.
+  Multiple supporting examples may share q1 for an unlisted question: q2 is not a
+  second obligation ID. Use the application's returned requested_outcomes and exact
+  IDs to keep the original goal visible on every revision. META describes source
+  metadata, REFERENT establishes entity identity; neither means a content summary.
+  Do not prefill the conclusion while planning. State the relationship to establish,
+  then inspect sources and submit a concise scoped synthesis with its evidence.
+  AGGREGATE is an application-backed set/computation result, not a synonym for
+  synthesis, recommendation or qualitative comparison. For a qualitative pattern
+  limited to inspected text examples, use the actual certified text representation
+  and establish its stated relationship; do not claim universal frequency or
+  exhaustive scope. Inspect the returned claim_type_guidance before continuing.
+  On review, prioritize an unresolved direct requested outcome over optional new
+  detail. Keep already checked assertion wording and its evidence bindings stable
+  when still relevant; do not paraphrase it merely to resubmit. New or broadened
+  assertions still need their own supporting evidence and checks. Do not spend
+  repeated reads on an unchanged semantic gap after review is unavailable.

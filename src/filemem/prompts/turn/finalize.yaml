@@ -1,0 +1,14 @@
+schema_version: 1
+id: filemem.finalize
+version: "1"
+description: Finish within reserved model capacity
+role: user
+variables: []
+content: >-
+  Exploration is finished for this run. Tools are disabled for finalization. Use only evidence
+  already obtained and current citation labels. Answer supported requested parts directly; preserve
+  conditions, exceptions, units and the distinction between observation, inference and advice.
+  Do not assert absence, exact totals, recurring behavior or full resolution beyond the recorded
+  coverage. Name material gaps without erasing supported findings. Do not invent facts, citations,
+  computations or further actions. If no supported answer exists, state the specific limitation.
+  Any active strict-claim or review JSON schema still controls the final response format.

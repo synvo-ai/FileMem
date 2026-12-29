@@ -1,0 +1,33 @@
+/* Evidence cards and the run timeline. */
+.evidence { min-width: 0; max-height: 85vh; overflow: auto; }
+.citation { margin-top: 10px; padding: 13px 14px; border: 1px solid var(--border); border-radius: var(--radius-s); font-size: 12px; overflow-wrap: anywhere; }
+.citation[open] { border-color: var(--accent-line); }
+.citation blockquote { margin: 10px 0; padding: 10px 13px; border-radius: 7px; background: var(--surface-2); white-space: pre-wrap; line-height: 1.6; }
+.evidence-item > summary { color: var(--text); line-height: 1.6; list-style-position: inside; }
+.evidence-level { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--brand-soft); color: var(--brand); font-size: 10px; font-weight: 600; }
+.evidence-location { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+
+.run-activity { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border); }
+.panel > .run-activity:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.trace-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.trace-heading h2 { margin-bottom: 0; }
+.trace-heading strong { overflow-wrap: anywhere; }
+.trace-status { color: var(--muted); font-size: 11px; font-weight: 550; white-space: nowrap; }
+.run-timeline { margin: 20px 0; padding: 0 0 0 16px; border-left: 2px solid var(--border); list-style: none; }
+.run-timeline > li { position: relative; margin-bottom: 14px; padding: 0 0 14px 8px; border-bottom: 1px solid var(--border); font-size: 12px; }
+.run-timeline > li:last-child { margin-bottom: 0; border-bottom: 0; }
+.run-timeline > li::before { content: ""; position: absolute; top: 3px; left: -22px; width: 10px; height: 10px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); }
+.run-timeline > li.trace-issue::before { background: var(--danger); }
+.trace-issue .trace-status { color: var(--danger); }
+.trace-meta, .trace-totals { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 9px; color: var(--muted); font-size: 11px; }
+.trace-totals { padding: 10px 13px; border-radius: var(--radius-s); background: var(--surface-2); }
+.trace-message { margin: 10px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.trace-fields { display: grid; grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr); gap: 8px; margin: 12px 0; font-size: 11px; }
+.trace-fields .trace-fields { display: block; margin: 0; padding-left: 10px; border-left: 2px solid var(--border); }
+.trace-fields .trace-fields dt { margin-top: 8px; }
+.trace-fields dt { overflow-wrap: anywhere; }
+.trace-value { white-space: pre-wrap; overflow-wrap: anywhere; }
+.trace-notice { padding: 10px 13px; border-radius: var(--radius-s); background: var(--warn-soft); color: var(--warn); font-size: 12px; }
+.run-timeline details { margin-top: 8px; }
+.run-timeline summary { font-size: 11px; }
+@media (max-width: 1000px) { .evidence { max-height: none; } }

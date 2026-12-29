@@ -1,0 +1,15 @@
+schema_version: 1
+id: filemem.content_lookup
+version: "1"
+description: Correct unchecked content availability claims
+role: user
+variables: []
+content: >-
+  Your availability claim has not been checked. Inspect the named source with the tools
+  actually exposed. Copy its source_id and exact source-relative path from current discovery;
+  source numbers such as #1 are UI labels, not IDs. On the facade use read; on a legacy surface use
+  read_document for indexed PDF/Office/message/calendar content or transcripts, and read_file for
+  live text. A listing, search miss or earlier answer does not prove content is absent. Distinguish
+  empty extraction, an empty requested range, stale/unindexed content, parser failure and denied
+  access. Follow safe returned diagnostics within budget; do not initiate ingestion or uploads from
+  this correction. If content cannot be read, state that precise limitation without a broader absence claim.

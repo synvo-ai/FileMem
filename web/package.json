@@ -1,0 +1,6 @@
+{
+  "name": "filemem-control-center", "private": true, "version": "0.1.0", "type": "module",
+  "scripts": {"build": "tsc --noEmit && node build.mjs"},
+  "dependencies": {"react": "19.3.0", "react-dom": "19.3.0"},
+  "devDependencies": {"typescript": "5.9.3", "esbuild": "0.28.2", "@types/react": "^19", "@types/react-dom": "19.3.0"}
+}

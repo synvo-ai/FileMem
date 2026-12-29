@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filemem-local"
+version = "0.1.0"
+description = "Local-first file memory for people and agents: search, read and cited answers over your own files"
+readme = "README.md"
+license = "LicenseRef-S-Lab-1.0"
+license-files = ["LICENSE", "src/filemem/ingestion/assets/SILERO-LICENSE.txt"]
+requires-python = ">=3.10"
+keywords = ["agent-memory", "mcp", "file-search", "rag", "local-first"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Text Processing :: Indexing",
+]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "httpx>=0.27,<1",
+  "typer>=0.16,<1",
+  "rich>=13,<16",
+  "pydantic>=2.8,<3",
+  "pypdf>=6,<7",
+  "icalendar>=6,<8",
+  "mcp>=1.10,<2",
+  "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+audio = [
+    "miniaudio>=1.71,<2",
+    "numpy>=2,<3",
+    "onnxruntime>=1.23,<2",
+]
+# Use instead of `audio` on CUDA-enabled Linux/WSL deployments. The `builtin`
+# backend probes CUDA and falls back to CPU when the provider cannot start.
+audio-gpu = [
+    "miniaudio>=1.71,<2",
+    "numpy>=2,<3",
+    "onnxruntime-gpu[cuda,cudnn]==1.23.2",
+]
+vision = [
+    "mineru-vl-utils>=2,<3",
+    "pillow>=10,<12",
+    "pypdfium2>=4.30,<6",
+]
+video = [
+    "imageio-ffmpeg>=0.5,<1",
+]
+portable = [
+    "PyMuPDF>=1.24,<2",
+    "Pillow>=10,<12",
+    "python-docx>=1.1,<2",
+    "python-pptx>=0.6.23,<2",
+    "openpyxl>=3.1,<4",
+    "nbformat>=5.10,<6",
+    "numpy>=2,<3",
+    "markdown-it-py>=3,<4",
+]
+
+[project.scripts]
+filemem = "filemem.interfaces.cli:main"
+fm = "filemem.interfaces.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"filemem.interfaces" = ["web_assets/*"]
+"filemem.prompts" = ["*/*.yaml"]
+"filemem.ingestion" = ["assets/*.onnx", "assets/*.md", "assets/*.json", "assets/*.txt"]
+
+[tool.uv]
+package = true

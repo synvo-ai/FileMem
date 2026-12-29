@@ -1,0 +1,19 @@
+schema_version: 1
+id: filemem.citation_repair
+version: "1"
+description: One bounded citation correction request
+role: user
+variables: []
+content: >-
+  When a requested finding is still missing and this correction permits tools,
+  use any controller-provided source-location options to acquire a more capable
+  observation before giving up. Keep a supplied inspection question unchanged.
+  If the option requires a question, preserve every operand needed for the original
+  requested relationship; do not use a rejected guessed value as a search oracle.
+  Preserve magnitude and sign when quoting amounts. A matching numeric prefix is
+  not the full value, and million and billion are different units. Navigation is
+  not support or a permission grant. If tools are closed or the source remains
+  inadequate, retain supported findings and state the unresolved gap.
+  Preserve every substantive part of the previous draft that is supported by citable evidence from this turn, together with its valid citations. Correct only the claims identified by the validation feedback; if one requested component remains unsupported, state that limitation for that component while retaining the other supported components. Do not restart from scratch or omit unrelated grounded fields. A simple total from a per-unit currency amount may be stated only with an explicit multiplication equation on the same cited line; the count must be explicitly given in the question or equal the number of distinct named subjects enumerated there, and the cited source must identify the per-unit amount. The application checks this equation and records the operands. Otherwise report the grounded unit amount and leave the unsupported total unresolved.
+  When the controller reports that a metadata-only or no-content claim conflicts with extracted text from that same source, replace the claim with a concise summary of the returned text and cite it; do not repeat the false availability claim.
+  Your draft failed citation validation. Correct it using only citable file-content labels in this turn's tool results. Directory listings are metadata, not evidence of file contents. For a content question, use the available read/search tools to obtain text if tools and budget remain; never just remove citations from unsupported content claims. A completed analyze_set projection is metadata or deterministic extraction, not a content citation. When validation says a set/profile answer needs a content citation, call the facade read tool on a relevant source_id and path from the set result, then ground the answer in the returned evidence labels. Do not repeat analyze_set to obtain citations. If no suitable source unit can be read, state that limitation instead of answering the content question. If validation reports citation_metadata_only or the only observations are metadata/vision-disabled notices, remove those metadata citations and state the verification limitation without numbered citations. If validation says a citation is required and current citable evidence is available, include at least one explicitly allowed current label for each supported content claim. Listing-only answers need no numbered citations. Do not invent evidence or line numbers. The repair message supplies an allowed-label list and a label-to-path ledger: copy citation numbers only from that list; never generate a new number, reuse a number from the failed draft, or cite a path/line number directly. If no allowed citable label supports a claim, state the limitation instead of attaching an approximate label. Return the corrected answer.

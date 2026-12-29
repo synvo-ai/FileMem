@@ -1,0 +1,42 @@
+/* Chat, composer and inline references. */
+.playground { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr); gap: 20px; }
+.chat { display: flex; flex-direction: column; min-height: 65vh; padding: 18px; }
+.messages { flex: 1; max-height: 58vh; overflow: auto; padding: 14px 4px; }
+.message {
+  margin: 12px 0; padding: 14px 17px;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--surface-2);
+  line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.message small { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 650; }
+.message > div + small { margin: 9px 0 0; font-weight: 400; }
+.message.assistant > small:first-child { color: var(--brand); }
+.message.user { margin-left: 15%; border-radius: 16px 4px 16px 16px; background: var(--accent-soft); }
+.message.user small { color: var(--accent); }
+.message.draft { border: 1px dashed var(--warn-line); background: var(--warn-soft); }
+.message.draft small { color: var(--warn); }
+.composer { padding-top: 14px; border-top: 1px solid var(--border); }
+.composer .toolbar { justify-content: space-between; margin-top: 10px; }
+.command-notice { padding: 11px 13px; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.reference { position: relative; display: inline-block; white-space: normal; }
+.reference-marker { padding: 0 5px; border: 0; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-size: .85em; font-weight: 650; }
+.message.user .reference-marker { background: var(--surface); }
+.reference-preview {
+  display: none; position: absolute; z-index: 20; top: 100%; left: 0;
+  width: 260px; max-width: 65vw; max-height: 180px; overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-s);
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 10px 30px rgb(18 19 42 / 18%);
+  font-size: 12px; line-height: 1.5; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.reference:hover > .reference-preview, .reference:focus-within > .reference-preview { display: block; }
+.reference.dismissed > .reference-preview { display: none; }
+
+.stream-status { display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 12px 0; padding: 10px 14px; border-radius: var(--radius-s); background: var(--accent-soft); font-size: 12px; }
+.stream-status > span { color: var(--text-soft); }
+.stream-status > small { flex-basis: 100%; line-height: 1.5; }
+.stream-caret { display: inline-block; height: 1em; margin-left: 3px; border-right: 2px solid var(--warn); vertical-align: text-bottom; animation: caret 1s steps(2) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (max-width: 1000px) { .playground { grid-template-columns: 1fr; } }
