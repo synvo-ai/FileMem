@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="assets/banner.png" width="629" alt="filemem: Multi-fidelity Memory For Personal Files">
+  <a href="https://github.com/synvo-ai/FileMem">
+    <img src="assets/banner.png" width="800px" alt="filemem: Multi-fidelity Memory For Personal Files">
+  </a>
 </p>
 
 <p align="center">
